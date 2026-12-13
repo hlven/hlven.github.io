@@ -31,9 +31,8 @@
       --font-serif: "Newsreader", Georgia, serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --content-width: 640px;
-      --page-top: 128px;
+      --page-top: 120px;
       --footer-height: 52px;
-      --margin-x: max(24px, env(safe-area-inset-left));
     }
 
     html[data-theme="dark"] {
@@ -109,7 +108,6 @@
       border-radius: 3px;
     }
 
-    /* Top soft viewport fade */
     .blur {
       position: sticky;
       top: 0;
@@ -134,13 +132,41 @@
       padding: var(--page-top) 24px 88px;
     }
 
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px 20px;
+      margin-bottom: 24px;
+    }
+
     h1 {
-      margin: 0 0 24px;
+      margin: 0;
       font-size: 16px;
       font-weight: 500;
       line-height: 26px;
       color: var(--mono12);
       letter-spacing: -0.01em;
+    }
+
+    .top-links {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .top-links a,
+    .top-links button.link-item {
+      color: var(--mono10);
+      text-decoration-color: var(--mono7);
+    }
+
+    .top-links a:hover,
+    .top-links button.link-item:hover {
+      color: var(--mono12);
+      text-decoration-color: var(--mono12);
     }
 
     h2 {
@@ -195,7 +221,6 @@
       text-align: left;
     }
 
-    /* Staggered entrance animation */
     [data-animate] {
       --stagger: 0;
       --delay: 0.11s;
@@ -222,7 +247,6 @@
       }
     }
 
-    /* 3-column directory matching paco.me */
     .stack {
       margin-top: 56px;
       display: grid;
@@ -258,8 +282,7 @@
       transition: transform 160ms ease, color 160ms ease;
     }
 
-    .item-head a:hover + .ext-arrow,
-    .item-head a:hover .ext-arrow {
+    .item-head a:hover + .ext-arrow {
       color: var(--mono12);
       transform: translate(1.5px, -1.5px);
     }
@@ -345,7 +368,6 @@
       color: var(--mono12);
     }
 
-    /* Clean minimal sheet dialog for project notes */
     dialog.note-sheet {
       margin: 16vh auto auto;
       width: min(500px, calc(100vw - 32px));
@@ -409,19 +431,6 @@
       word-break: break-word;
     }
 
-    .copied-msg {
-      margin-left: 10px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--mono10);
-      opacity: 0;
-      transition: opacity 150ms ease;
-    }
-
-    .copied-msg.show {
-      opacity: 1;
-    }
-
     @media (max-width: 768px) {
       :root {
         --page-top: 64px;
@@ -444,14 +453,22 @@
 
   <main>
     <article>
-      <h1 data-animate style="--stagger:0">Stepan Stelmakh</h1>
+      <div class="top-bar" data-animate style="--stagger:0">
+        <h1>Stepan Stelmakh</h1>
+        <nav class="top-links" aria-label="Contacts">
+          <a href="https://t.me/v1b3c0de" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://github.com/hlven" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://x.com/TheHalven" target="_blank" rel="noopener">X</a>
+          <button type="button" class="link-item js-copy-gmail">Gmail</button>
+        </nav>
+      </div>
 
       <p data-animate style="--stagger:1">
         <em class="serif">Calm systems.</em> Building reliable support pipelines, data scrapers, and small web tools from the United Kingdom. Working remotely across European hours (GMT).
       </p>
 
       <p data-animate style="--stagger:2">
-        Over the past three years I have handled B2B SaaS and Web3 queues, debugged backend logs and block explorers, and built <a href="https://hlven.github.io/hexpipes/" target="_blank" rel="noopener">HexPipes</a> and <a href="https://github.com/hlven/runlens" target="_blank" rel="noopener">RunLens</a>.
+        Over the past three years I have handled B2B SaaS and Web3 queues, debugged backend logs and block explorers, and shipped <a href="https://hlven.github.io/hexpipes/" target="_blank" rel="noopener">HexPipes</a> and <a href="https://github.com/hlven/runlens" target="_blank" rel="noopener">RunLens</a>.
       </p>
 
       <div class="stack" data-animate style="--stagger:3">
@@ -472,6 +489,13 @@
                 <svg class="ext-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 10.5L10.5 5.5M10.5 5.5H6.25M10.5 5.5V9.75" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
               <p class="item-desc">Local CLI to analyze Claude Code logs and limits.</p>
+            </div>
+
+            <div>
+              <div class="item-head">
+                <button type="button" class="link-item" data-note="reply">Support Helper</button>
+              </div>
+              <p class="item-desc">LLM assistant drafting answers strictly from help docs.</p>
             </div>
           </div>
         </div>
@@ -569,7 +593,7 @@
       <section class="section-block" data-animate style="--stagger:6">
         <h2>Connect</h2>
         <p>
-          Reach me at <a href="https://t.me/v1b3c0de" target="_blank" rel="noopener">@v1b3c0de</a>, <a href="https://github.com/hlven" target="_blank" rel="noopener">GitHub</a>, <a href="https://x.com/TheHalven" target="_blank" rel="noopener">@TheHalven</a>, or <button type="button" class="link-item" id="copy-email" data-email="s9315055@gmail.com">s9315055@gmail.com</button>.<span class="copied-msg" id="copied-msg" aria-live="polite" hidden>copied</span>
+          Reach me at <a href="https://t.me/v1b3c0de" target="_blank" rel="noopener">Telegram</a>, <a href="https://github.com/hlven" target="_blank" rel="noopener">GitHub</a>, <a href="https://x.com/TheHalven" target="_blank" rel="noopener">X</a>, or <button type="button" class="link-item js-copy-gmail">Gmail</button>.
         </p>
       </section>
     </article>
@@ -623,29 +647,32 @@
         applyTheme(currentTheme() === "dark" ? "light" : "dark");
       });
 
-      const copyBtn = document.getElementById("copy-email");
-      const copiedMsg = document.getElementById("copied-msg");
-      copyBtn.addEventListener("click", async () => {
-        const email = copyBtn.dataset.email;
-        try { await navigator.clipboard.writeText(email); } catch (_) {}
-        copiedMsg.hidden = false;
-        requestAnimationFrame(() => copiedMsg.classList.add("show"));
-        setTimeout(() => {
-          copiedMsg.classList.remove("show");
-          setTimeout(() => { copiedMsg.hidden = true; }, 160);
-        }, 1600);
+      const _b = "czkzMTUwNTVAZ21haWwuY29t";
+      document.querySelectorAll(".js-copy-gmail").forEach((el) => {
+        el.addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(atob(_b)); } catch (_) {}
+          el.textContent = "copied";
+          clearTimeout(el._t);
+          el._t = setTimeout(() => { el.textContent = "Gmail"; }, 1600);
+        });
       });
 
       const notes = {
+        reply: {
+          title: "Support Reply Helper",
+          desc: "Pulls relevant help-center articles through the LLM API for common support tickets and leaves uncertain or edge cases in the human queue.",
+          code: "ticket -> doc lookup -> grounded draft | low confidence -> human queue",
+          stack: "Python, LLM API, Help-Center Docs"
+        },
         webhook: {
-          title: "Webhook Alert and Support Reply Helper",
-          desc: "Two small production tools built to quiet support queues: an n8n and Python watcher catching failed API callbacks with raw payloads in Slack, plus a Python LLM helper pulling exact answers from help-center articles and leaving uncertain cases for humans.",
+          title: "Webhook Alert Script",
+          desc: "Small n8n and Python daemon catching failed API callbacks early and posting raw JSON payloads straight to Slack before user reports stack up.",
           code: "[alert] webhook_timeout status=504 provider=gateway_eu tx=0x94c..a1f -> #ops-alerts",
-          stack: "Python, n8n, REST APIs, LLM API, Slack"
+          stack: "n8n, Python, REST APIs, Slack"
         },
         ebay: {
           title: "eBay UK Hardware Scanner",
-          desc: "Runs unattended every 20 seconds against eBay Browse API, parses CPU/GPU/RAM hardware specs, scores fair prices against historical SQLite data (437 listings tracked), flags risky sellers, and feeds paginated alerts into Telegram.",
+          desc: "Runs unattended every 20 seconds against eBay Browse API, parses CPU/GPU/RAM hardware specs, scores fair prices against SQLite data (437 listings tracked), flags risky sellers, and feeds Telegram.",
           code: "poll_interval: 20s | listings_tracked: 437 | alerts -> telegram",
           stack: "Python, aiogram, aiohttp, SQLite, eBay Browse API"
         },
