@@ -410,7 +410,7 @@
     }
 
     .copied-msg {
-      margin-left: 8px;
+      margin-left: 10px;
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--mono10);
@@ -569,7 +569,7 @@
       <section class="section-block" data-animate style="--stagger:6">
         <h2>Connect</h2>
         <p>
-          Reach me at <a href="https://t.me/v1b3c0de" target="_blank" rel="noopener">@v1b3c0de</a>, <a href="https://github.com/hlven" target="_blank" rel="noopener">GitHub</a>, <a href="https://x.com/TheHalven" target="_blank" rel="noopener">@TheHalven</a>, or <button type="button" class="link-item" id="copy-email" data-email="s9315055@gmail.com">s9315055@gmail.com</button><span class="copied-msg" id="copied-msg" aria-live="polite">copied</span>.
+          Reach me at <a href="https://t.me/v1b3c0de" target="_blank" rel="noopener">@v1b3c0de</a>, <a href="https://github.com/hlven" target="_blank" rel="noopener">GitHub</a>, <a href="https://x.com/TheHalven" target="_blank" rel="noopener">@TheHalven</a>, or <button type="button" class="link-item" id="copy-email" data-email="s9315055@gmail.com">s9315055@gmail.com</button>.<span class="copied-msg" id="copied-msg" aria-live="polite" hidden>copied</span>
         </p>
       </section>
     </article>
@@ -628,8 +628,12 @@
       copyBtn.addEventListener("click", async () => {
         const email = copyBtn.dataset.email;
         try { await navigator.clipboard.writeText(email); } catch (_) {}
-        copiedMsg.classList.add("show");
-        setTimeout(() => copiedMsg.classList.remove("show"), 1600);
+        copiedMsg.hidden = false;
+        requestAnimationFrame(() => copiedMsg.classList.add("show"));
+        setTimeout(() => {
+          copiedMsg.classList.remove("show");
+          setTimeout(() => { copiedMsg.hidden = true; }, 160);
+        }, 1600);
       });
 
       const notes = {
