@@ -1,1126 +1,703 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
-  <title>Stepan Stelmakh — Support Operations &amp; Automation</title>
-  <meta name="description" content="Stepan Stelmakh builds API monitors, data scrapers, and deterministic web tools. Based in the United Kingdom (GMT).">
+  <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <title>Stepan Stelmakh</title>
+  <meta name="description" content="Support operations and Python automation from the UK. Building reliable monitors, scrapers, and web tools.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
   <style>
     :root {
-      --bg: #111215;
-      --surface: #17191e;
-      --surface-elevated: #1c1f26;
-      --hairline: #252832;
-      --ink: #eceef2;
-      --muted: #9197a5;
-      --subtle: #666c7a;
-      --brass: #e5a93b;
-      --brass-soft: rgba(229, 169, 59, 0.12);
-      --green: #3ecf8e;
-      --font-display: "Fraunces", Georgia, serif;
-      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, monospace;
-      --radius: 6px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg: #ffffff;
+      --fg: #171717;
+      --text-color: #3a3a3a;
+      --mono1: #fcfcfc;
+      --mono2: #f8f8f8;
+      --mono3: #f0f0f0;
+      --mono5: #e2e2e2;
+      --mono7: #c7c7c7;
+      --mono8: #b5b5b5;
+      --mono9: #8f8f8f;
+      --mono10: #767676;
+      --mono11: #5c5c5c;
+      --mono12: #171717;
+      --selection: rgba(0, 0, 0, 0.1);
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --content-width: 640px;
+      --page-top: 128px;
+      --footer-height: 52px;
+      --margin-x: max(24px, env(safe-area-inset-left));
     }
 
-    html[data-theme="light"] {
-      --bg: #f8f7f4;
-      --surface: #efeae1;
-      --surface-elevated: #e6e0d4;
-      --hairline: #ddd6c8;
-      --ink: #141518;
-      --muted: #535863;
-      --subtle: #787d89;
-      --brass: #b45309;
-      --brass-soft: rgba(180, 83, 9, 0.1);
-      --green: #0f766e;
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #1c1c1c;
+      --fg: #ededed;
+      --text-color: #d4d4d4;
+      --mono1: #1a1a1a;
+      --mono2: #1c1c1c;
+      --mono3: #232323;
+      --mono5: #2e2e2e;
+      --mono7: #3e3e3e;
+      --mono8: #505050;
+      --mono9: #707070;
+      --mono10: #858585;
+      --mono11: #a0a0a0;
+      --mono12: #ededed;
+      --selection: rgba(255, 255, 255, 0.14);
     }
 
-    * { box-sizing: border-box; }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #1c1c1c;
+        --fg: #ededed;
+        --text-color: #d4d4d4;
+        --mono1: #1a1a1a;
+        --mono2: #1c1c1c;
+        --mono3: #232323;
+        --mono5: #2e2e2e;
+        --mono7: #3e3e3e;
+        --mono8: #505050;
+        --mono9: #707070;
+        --mono10: #858585;
+        --mono11: #a0a0a0;
+        --mono12: #ededed;
+        --selection: rgba(255, 255, 255, 0.14);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
     html {
-      background: var(--bg);
-      color: var(--ink);
+      height: 100%;
+      -webkit-text-size-adjust: 100%;
       scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.62;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
       background: var(--bg);
-      color: var(--ink);
-      transition: background-color 200ms ease, color 200ms ease;
+      color: var(--text-color);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 26px;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    a {
-      color: inherit;
-      text-decoration-color: var(--hairline);
-      text-underline-offset: 4px;
-      transition: color 160ms ease, text-decoration-color 160ms ease;
-    }
-
-    a:hover {
-      color: var(--brass);
-      text-decoration-color: var(--brass);
-    }
-
-    button {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: 0;
-      cursor: pointer;
+    ::selection {
+      background: var(--selection);
     }
 
     :focus-visible {
-      outline: 2px solid var(--brass);
+      outline: 2px solid var(--mono9);
       outline-offset: 3px;
       border-radius: 3px;
     }
 
-    .shell {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 56px 28px 96px;
-      display: grid;
-      grid-template-columns: 240px minmax(0, 700px);
-      gap: 64px;
-      align-items: start;
-    }
-
-    /* Sticky left index rail */
-    .rail {
+    /* Top soft viewport fade */
+    .blur {
       position: sticky;
-      top: 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
+      top: 0;
+      height: 96px;
+      margin-bottom: -96px;
+      width: 100%;
+      pointer-events: none;
+      user-select: none;
+      z-index: 10;
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      opacity: 0.92;
+      -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent);
+      mask-image: linear-gradient(to bottom, #000 25%, transparent);
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      flex-shrink: 0;
-    }
-
-    .rail-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      border-left: 1px solid var(--hairline);
-      padding-left: 14px;
-    }
-
-    .rail-nav a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 36px;
-      font-size: 14px;
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    .rail-nav a:hover,
-    .rail-nav a[aria-current="true"] {
-      color: var(--ink);
-    }
-
-    .rail-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tool-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-height: 38px;
-      padding: 0 11px;
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--surface);
-      transition: border-color 150ms ease, color 150ms ease;
-    }
-
-    .tool-btn:hover {
-      border-color: var(--brass);
-      color: var(--ink);
-    }
-
-    .kbd {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--subtle);
-      border: 1px solid var(--hairline);
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
-
-    /* Main editorial column */
     main {
-      min-width: 0;
+      flex: 1;
+      width: 100%;
+      max-width: calc(var(--content-width) + 48px);
+      margin: 0 auto;
+      padding: var(--page-top) 24px 88px;
     }
 
-    .hero {
-      padding-bottom: 44px;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .hero h1 {
-      margin: 0 0 18px;
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: clamp(2.15rem, 4.2vw, 2.85rem);
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-    }
-
-    .lead {
+    h1 {
       margin: 0 0 24px;
-      max-width: 62ch;
-      font-size: 17px;
-      line-height: 1.65;
-      color: var(--muted);
-    }
-
-    .lead strong {
-      color: var(--ink);
+      font-size: 16px;
       font-weight: 500;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 18px;
-    }
-
-    .copy-email {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: var(--radius);
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--ink);
-      transition: border-color 160ms ease, background-color 160ms ease;
-    }
-
-    .copy-email:hover {
-      border-color: var(--brass);
-    }
-
-    .copy-email.copied {
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    .ext-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .ext-links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0 10px;
-      font-size: 14px;
-      color: var(--muted);
-      text-decoration: none;
-      border-radius: var(--radius);
-    }
-
-    .ext-links a:hover {
-      color: var(--ink);
-      background: var(--surface);
-    }
-
-    section {
-      padding: 44px 0;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    section:last-of-type {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: 1.35rem;
+      line-height: 26px;
+      color: var(--mono12);
       letter-spacing: -0.01em;
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .filter-btn {
-      min-height: 36px;
-      padding: 0 10px;
-      border-radius: var(--radius);
-      font-size: 13px;
-      color: var(--muted);
-      transition: color 150ms ease, background-color 150ms ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--ink);
-    }
-
-    .filter-btn[aria-pressed="true"] {
-      background: var(--brass-soft);
-      color: var(--brass);
-      font-weight: 500;
-    }
-
-    /* Ledger rows — zero card kit */
-    .ledger {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .entry {
-      border-top: 1px solid var(--hairline);
-    }
-
-    .entry:last-child {
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .entry[hidden] {
-      display: none;
-    }
-
-    .entry-trigger {
-      width: 100%;
-      min-height: 56px;
-      padding: 15px 4px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto auto;
-      gap: 16px;
-      align-items: baseline;
-      text-align: left;
-      transition: background-color 150ms ease;
-    }
-
-    .entry-trigger:hover {
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    html[data-theme="light"] .entry-trigger:hover {
-      background: rgba(0, 0, 0, 0.025);
-    }
-
-    .entry-title-wrap {
-      min-width: 0;
-    }
-
-    .entry-title {
+    h2 {
+      margin: 0 0 18px;
       font-size: 15.5px;
       font-weight: 500;
-      color: var(--ink);
-      display: block;
+      line-height: 24px;
+      color: var(--mono12);
     }
 
-    .entry-summary {
-      display: block;
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 2px;
-      max-width: 58ch;
+    p {
+      margin: 0 0 20px;
+      color: var(--text-color);
     }
 
-    .entry-meta {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--subtle);
-      white-space: nowrap;
+    p:last-child {
+      margin-bottom: 0;
     }
 
-    .entry-chevron {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--subtle);
-      transition: transform 200ms var(--ease), color 150ms ease;
+    em.serif {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--mono12);
     }
 
-    .entry-trigger[aria-expanded="true"] .entry-chevron {
-      transform: rotate(45deg);
-      color: var(--brass);
+    a,
+    button.link-item {
+      color: var(--mono12);
+      text-decoration: underline;
+      text-decoration-color: var(--mono8);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color 150ms ease, text-decoration-color 150ms ease;
     }
 
-    /* Inline X-Ray Inspector Drawer */
-    .drawer {
+    a:hover,
+    button.link-item:hover {
+      color: var(--mono12);
+      text-decoration-color: var(--mono12);
+    }
+
+    button.link-item {
+      font: inherit;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    /* Staggered entrance animation */
+    [data-animate] {
+      --stagger: 0;
+      --delay: 0.11s;
+      --start: 0s;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      [data-animate] {
+        animation: enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: calc(var(--stagger) * var(--delay) + var(--start));
+      }
+    }
+
+    @keyframes enter {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+      }
+    }
+
+    /* 3-column directory matching paco.me */
+    .stack {
+      margin-top: 56px;
       display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 240ms var(--ease);
+      grid-template-columns: repeat(3, minmax(0, 192px));
+      gap: 32px;
     }
 
-    .drawer.open {
-      grid-template-rows: 1fr;
-    }
-
-    .drawer-inner {
-      overflow: hidden;
-    }
-
-    .drawer-body {
+    .col-title {
       margin: 0 0 18px;
-      padding: 16px 18px;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--mono10);
+    }
+
+    .col-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 24px;
     }
 
-    .drawer-text {
+    .item-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .ext-arrow {
+      width: 13px;
+      height: 13px;
+      color: var(--mono9);
+      flex-shrink: 0;
+      transition: transform 160ms ease, color 160ms ease;
+    }
+
+    .item-head a:hover + .ext-arrow,
+    .item-head a:hover .ext-arrow {
+      color: var(--mono12);
+      transform: translate(1.5px, -1.5px);
+    }
+
+    .item-desc {
       margin: 0;
+      font-size: 15px;
+      line-height: 23px;
+      color: var(--mono11);
+    }
+
+    .section-block {
+      margin-top: 64px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .tl-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 16px;
+      align-items: baseline;
+    }
+
+    .tl-year {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--mono9);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tl-role {
+      color: var(--mono12);
+      font-weight: 500;
+    }
+
+    .tl-sub {
+      color: var(--mono11);
       font-size: 14.5px;
-      color: var(--muted);
-      max-width: 64ch;
+      margin-top: 2px;
     }
 
-    .trace {
-      margin: 0;
-      padding: 12px 14px;
+    footer {
+      border-top: 1px solid var(--mono5);
+      height: var(--footer-height);
+      padding: 0 24px;
       background: var(--bg);
-      border: 1px solid var(--hairline);
-      border-radius: 4px;
+    }
+
+    .footer-inner {
+      max-width: var(--content-width);
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--mono10);
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .theme-btn {
+      font: inherit;
+      color: var(--mono10);
+      background: none;
+      border: 0;
+      padding: 4px 2px;
+      cursor: pointer;
+      transition: color 150ms ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--mono12);
+    }
+
+    /* Clean minimal sheet dialog for project notes */
+    dialog.note-sheet {
+      margin: 16vh auto auto;
+      width: min(500px, calc(100vw - 32px));
+      padding: 24px;
+      background: var(--mono3);
+      color: var(--text-color);
+      border: 1px solid var(--mono5);
+      border-radius: 8px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    dialog.note-sheet::backdrop {
+      background: rgba(16, 16, 16, 0.65);
+    }
+
+    .sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--mono12);
+    }
+
+    .sheet-close {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--mono10);
+      background: none;
+      border: 0;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    .sheet-close:hover {
+      color: var(--mono12);
+    }
+
+    .sheet-stack {
+      margin: 14px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--mono10);
+    }
+
+    .sheet-code {
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      background: var(--mono1);
+      border: 1px solid var(--mono5);
+      border-radius: 6px;
       font-family: var(--font-mono);
       font-size: 12px;
       line-height: 1.55;
-      color: var(--ink);
-      overflow-x: auto;
+      color: var(--mono12);
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    .drawer-foot {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+    .copied-msg {
+      margin-left: 8px;
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--muted);
+      color: var(--mono10);
+      opacity: 0;
+      transition: opacity 150ms ease;
     }
 
-    .drawer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
+    .copied-msg.show {
+      opacity: 1;
     }
 
-    .drawer-links a {
-      color: var(--brass);
-      text-decoration: none;
-    }
+    @media (max-width: 768px) {
+      :root {
+        --page-top: 64px;
+      }
 
-    .drawer-links a:hover {
-      text-decoration: underline;
-    }
-
-    /* Experience ledger */
-    .exp-list {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .exp-item {
-      display: grid;
-      grid-template-columns: 140px minmax(0, 1fr);
-      gap: 20px;
-      align-items: baseline;
-    }
-
-    .exp-dates {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--subtle);
-    }
-
-    .exp-role {
-      font-weight: 500;
-      font-size: 15.5px;
-      margin: 0 0 2px;
-    }
-
-    .exp-org {
-      font-size: 14px;
-      color: var(--brass);
-      margin: 0 0 10px;
-    }
-
-    .exp-bullets {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 14.5px;
-      max-width: 60ch;
-    }
-
-    .exp-bullets li + li {
-      margin-top: 6px;
-    }
-
-    .stack-table {
-      display: grid;
-      grid-template-columns: 140px minmax(0, 1fr);
-      gap: 12px 20px;
-      font-size: 14.5px;
-    }
-
-    .stack-k {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--subtle);
-      padding-top: 2px;
-    }
-
-    .stack-v {
-      color: var(--muted);
-    }
-
-    footer {
-      margin-top: 48px;
-      padding-top: 20px;
-      border-top: 1px solid var(--hairline);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--subtle);
-    }
-
-    /* Command Palette Dialog */
-    dialog.palette {
-      margin: 14vh auto auto;
-      padding: 0;
-      width: min(520px, calc(100vw - 32px));
-      background: var(--surface-elevated);
-      color: var(--ink);
-      border: 1px solid var(--hairline);
-      border-radius: 8px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-    }
-
-    dialog.palette::backdrop {
-      background: rgba(10, 11, 14, 0.65);
-    }
-
-    .palette-input {
-      width: 100%;
-      padding: 15px 16px;
-      border: 0;
-      border-bottom: 1px solid var(--hairline);
-      background: transparent;
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-    }
-
-    .palette-input:focus {
-      outline: none;
-    }
-
-    .palette-list {
-      list-style: none;
-      margin: 0;
-      padding: 6px;
-      max-height: 380px;
-      overflow-y: auto;
-    }
-
-    .palette-item button {
-      width: 100%;
-      min-height: 42px;
-      padding: 8px 12px;
-      border-radius: 5px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13.5px;
-      text-align: left;
-    }
-
-    .palette-item button:hover,
-    .palette-item button[aria-selected="true"] {
-      background: var(--brass-soft);
-      color: var(--brass);
-    }
-
-    .palette-hint {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--subtle);
-    }
-
-    /* Mobile breakpoint */
-    @media (max-width: 860px) {
-      .shell {
+      .stack {
         grid-template-columns: 1fr;
-        gap: 32px;
-        padding: 32px 18px 64px;
+        gap: 40px;
       }
 
-      .rail {
-        position: static;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid var(--hairline);
-        padding-bottom: 18px;
-      }
-
-      .rail-nav {
-        display: none;
-      }
-
-      .exp-item,
-      .stack-table {
+      .tl-row {
         grid-template-columns: 1fr;
-        gap: 6px;
-      }
-
-      .entry-trigger {
-        grid-template-columns: minmax(0, 1fr) auto;
-      }
-
-      .entry-meta {
-        display: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+        gap: 4px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <aside class="rail" aria-label="Site navigation and utilities">
-      <div class="brand">
-        <span class="brand-mark">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          United Kingdom / GMT
-        </span>
+  <div class="blur" aria-hidden="true"></div>
+
+  <main>
+    <article>
+      <h1 data-animate style="--stagger:0">Stepan Stelmakh</h1>
+
+      <p data-animate style="--stagger:1">
+        <em class="serif">Calm systems.</em> Building reliable support pipelines, data scrapers, and small web tools from the United Kingdom. Working remotely across European hours (GMT).
+      </p>
+
+      <p data-animate style="--stagger:2">
+        Over the past three years I have handled B2B SaaS and Web3 queues, debugged backend logs and block explorers, and built <a href="https://hlven.github.io/hexpipes/" target="_blank" rel="noopener">HexPipes</a> and <a href="https://github.com/hlven/runlens" target="_blank" rel="noopener">RunLens</a>.
+      </p>
+
+      <div class="stack" data-animate style="--stagger:3">
+        <div>
+          <h2 class="col-title">Building</h2>
+          <div class="col-list">
+            <div>
+              <div class="item-head">
+                <a href="https://hlven.github.io/hexpipes/" target="_blank" rel="noopener">HexPipes</a>
+                <svg class="ext-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 10.5L10.5 5.5M10.5 5.5H6.25M10.5 5.5V9.75" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <p class="item-desc">Browser dataflow studio and MCP server compiler.</p>
+            </div>
+
+            <div>
+              <div class="item-head">
+                <a href="https://github.com/hlven/runlens" target="_blank" rel="noopener">RunLens</a>
+                <svg class="ext-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 10.5L10.5 5.5M10.5 5.5H6.25M10.5 5.5V9.75" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <p class="item-desc">Local CLI to analyze Claude Code logs and limits.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="col-title">Systems</h2>
+          <div class="col-list">
+            <div>
+              <div class="item-head">
+                <button type="button" class="link-item" data-note="webhook">Webhook Alert</button>
+              </div>
+              <p class="item-desc">n8n and Python daemon catching stalled API callbacks early.</p>
+            </div>
+
+            <div>
+              <div class="item-head">
+                <button type="button" class="link-item" data-note="ebay">eBay UK Scanner</button>
+              </div>
+              <p class="item-desc">20s listing scanner with spec parsing and SQLite comps.</p>
+            </div>
+
+            <div>
+              <div class="item-head">
+                <button type="button" class="link-item" data-note="scrapers">Data Extractors</button>
+              </div>
+              <p class="item-desc">Four board scrapers sharing one core with 71 tests.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="col-title">Operations</h2>
+          <div class="col-list">
+            <div>
+              <div class="item-head">
+                <button type="button" class="link-item" data-note="workers">Workers AI Chat</button>
+              </div>
+              <p class="item-desc">Site-grounded support assistant on Cloudflare Workers AI.</p>
+            </div>
+
+            <div>
+              <div class="item-head">
+                <button type="button" class="link-item" data-note="news">News Pipeline</button>
+              </div>
+              <p class="item-desc">Telethon dedup and Gemini feed for Telegram and models.</p>
+            </div>
+
+            <div>
+              <div class="item-head">
+                <button type="button" class="link-item" data-note="affiliate">Affiliate Sync</button>
+              </div>
+              <p class="item-desc">Make and Python UTM payout sync into Google Sheets.</p>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <nav class="rail-nav" aria-label="Section index">
-        <a href="#work">Selected work</a>
-        <a href="#experience">Experience</a>
-        <a href="#capabilities">Capabilities</a>
-      </nav>
-
-      <div class="rail-tools">
-        <button type="button" class="tool-btn" id="open-palette" aria-label="Open command menu">
-          Menu <span class="kbd" aria-hidden="true">Ctrl K</span>
-        </button>
-        <button type="button" class="tool-btn" id="toggle-theme" aria-label="Switch color theme">
-          Theme <span class="kbd" id="theme-label">Dark</span>
-        </button>
-      </div>
-    </aside>
-
-    <main>
-      <header class="hero">
-        <h1>Stepan Stelmakh</h1>
-        <p class="lead">
-          Support operations and automation builder working remotely from the UK. I debug stalled APIs and blockchain transfers from raw logs, wire <strong>Python</strong> and <strong>n8n</strong> monitors so edge cases surface early, and ship small focused tools.
+      <section class="section-block" data-animate style="--stagger:4">
+        <h2>Now</h2>
+        <p>
+          Learning through building, keeping tools small, and inspecting raw traffic before guessing. Mindful that clean documentation and quiet alerts save more engineering hours than big rewrites.
         </p>
-        <div class="hero-actions">
-          <button type="button" class="copy-email" id="copy-email" data-email="s9315055@gmail.com">
-            s9315055@gmail.com
-          </button>
-          <div class="ext-links">
-            <a href="https://github.com/hlven">GitHub</a>
-            <a href="https://t.me/v1b3c0de">Telegram</a>
-            <a href="https://x.com/TheHalven">X</a>
-            <a href="https://linkedin.com/in/stepan-stelmakh">LinkedIn</a>
-          </div>
-        </div>
-      </header>
-
-      <section id="work">
-        <div class="section-head">
-          <h2>Selected work</h2>
-          <div class="filters" role="group" aria-label="Filter projects by focus">
-            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (8)</button>
-            <button type="button" class="filter-btn" data-filter="oss" aria-pressed="false">Open source</button>
-            <button type="button" class="filter-btn" data-filter="automation" aria-pressed="false">Automation</button>
-            <button type="button" class="filter-btn" data-filter="growth" aria-pressed="false">Growth &amp; ops</button>
-          </div>
-        </div>
-
-        <div class="ledger" id="project-ledger">
-          <article class="entry" data-cat="oss">
-            <button type="button" class="entry-trigger" aria-expanded="true" aria-controls="drawer-hexpipes">
-              <span class="entry-title-wrap">
-                <span class="entry-title">HexPipes</span>
-                <span class="entry-summary">Browser-native deterministic dataflow studio and MCP compiler</span>
-              </span>
-              <span class="entry-meta">TypeScript / Web</span>
-              <span class="entry-chevron" aria-hidden="true">+</span>
-            </button>
-            <div class="drawer open" id="drawer-hexpipes">
-              <div class="drawer-inner">
-                <div class="drawer-body">
-                  <p class="drawer-text">
-                    Wire JSON feeds, filters, deduplication, transforms, and sorts visually on an inspectable canvas, check every record on every wire, and compile pipelines into standalone MCP servers and Kiro Powers.
-                  </p>
-                  <pre class="trace">Source(issues: 36) -&gt; Filter(open-labeled: 16) -&gt; Dedupe(latest: 13) -&gt; Sort(triageScore desc) -&gt; 4.0ms</pre>
-                  <div class="drawer-foot">
-                    <span>Public web app / MIT</span>
-                    <div class="drawer-links">
-                      <a href="https://hlven.github.io/hexpipes/">Open live app</a>
-                      <a href="https://github.com/hlven/hexpipes">Source on GitHub</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="entry" data-cat="oss">
-            <button type="button" class="entry-trigger" aria-expanded="false" aria-controls="drawer-runlens">
-              <span class="entry-title-wrap">
-                <span class="entry-title">RunLens</span>
-                <span class="entry-summary">Local CLI to inspect Claude Code logs, limits, and token runs</span>
-              </span>
-              <span class="entry-meta">Python / SQLite</span>
-              <span class="entry-chevron" aria-hidden="true">+</span>
-            </button>
-            <div class="drawer" id="drawer-runlens">
-              <div class="drawer-inner">
-                <div class="drawer-body">
-                  <p class="drawer-text">
-                    Zero-dependency Python CLI indexing stream-json execution logs into SQLite so you can diagnose five-hour limits, incomplete runs, durations, and model token totals cleanly.
-                  </p>
-                  <pre class="trace">$ python -m runlens import --db demo.sqlite3 examples/success.jsonl examples/session-limit.jsonl
-$ python -m runlens report --db demo.sqlite3 --format csv --output demo-report.csv</pre>
-                  <div class="drawer-foot">
-                    <span>Python stdlib / SQLite / MIT</span>
-                    <div class="drawer-links">
-                      <a href="https://github.com/hlven/runlens">Repository &amp; docs</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="entry" data-cat="automation">
-            <button type="button" class="entry-trigger" aria-expanded="false" aria-controls="drawer-webhook">
-              <span class="entry-title-wrap">
-                <span class="entry-title">Webhook Alert &amp; Support Reply Helper</span>
-                <span class="entry-summary">Early callback-failure monitor plus grounded FAQ draft assistant</span>
-              </span>
-              <span class="entry-meta">n8n / Python / LLM API</span>
-              <span class="entry-chevron" aria-hidden="true">+</span>
-            </button>
-            <div class="drawer" id="drawer-webhook">
-              <div class="drawer-inner">
-                <div class="drawer-body">
-                  <p class="drawer-text">
-                    Production L1/L2 tooling: one n8n and Python watcher catches stalled API webhooks and drops raw JSON payloads straight into Slack before tickets spike; a companion script drafts answers only from help-center articles and routes edge cases to a human queue.
-                  </p>
-                  <pre class="trace">[alert] callback_timeout provider=gateway_eu status=504 tx=0x94c..a1f -&gt; forwarded raw JSON to #ops-alerts</pre>
-                  <div class="drawer-foot">
-                    <span>L1/L2 Production Support Tooling</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="entry" data-cat="automation">
-            <button type="button" class="entry-trigger" aria-expanded="false" aria-controls="drawer-ebay">
-              <span class="entry-title-wrap">
-                <span class="entry-title">eBay UK Hardware Scanner</span>
-                <span class="entry-summary">Automated 20s polling bot with spec extraction and seller checks</span>
-              </span>
-              <span class="entry-meta">aiogram / SQLite</span>
-              <span class="entry-chevron" aria-hidden="true">+</span>
-            </button>
-            <div class="drawer" id="drawer-ebay">
-              <div class="drawer-inner">
-                <div class="drawer-body">
-                  <p class="drawer-text">
-                    Parses CPU, GPU, and RAM specs out of live UK listings via eBay Browse API, compares against historical comps in SQLite (437 listings tracked), filters risky sellers, and delivers paginated feeds in Telegram.
-                  </p>
-                  <div class="drawer-foot">
-                    <span>Python / aiohttp / aiogram / SQLite</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="entry" data-cat="automation">
-            <button type="button" class="entry-trigger" aria-expanded="false" aria-controls="drawer-scrapers">
-              <span class="entry-title-wrap">
-                <span class="entry-title">Multi-Board Data Extractors</span>
-                <span class="entry-summary">Four scrapers with shared normalization, dedup, and 71 unit tests</span>
-              </span>
-              <span class="entry-meta">Python / Testing</span>
-              <span class="entry-chevron" aria-hidden="true">+</span>
-            </button>
-            <div class="drawer" id="drawer-scrapers">
-              <div class="drawer-inner">
-                <div class="drawer-body">
-                  <p class="drawer-text">
-                    Shared extraction engine pulling structured records from 11 ATS platforms, remote job boards, ad libraries, and product feeds with rate pacing, incremental state, salary normalization, and per-run cost telemetry.
-                  </p>
-                  <div class="drawer-foot">
-                    <span>71 tests passing / JSON &amp; CSV output</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="entry" data-cat="automation">
-            <button type="button" class="entry-trigger" aria-expanded="false" aria-controls="drawer-workers">
-              <span class="entry-title-wrap">
-                <span class="entry-title">Outreach CRM &amp; Workers AI Assistant</span>
-                <span class="entry-summary">Pipeline tracker with one-click site-grounded chat demos</span>
-              </span>
-              <span class="entry-meta">Next.js / Cloudflare AI</span>
-              <span class="entry-chevron" aria-hidden="true">+</span>
-            </button>
-            <div class="drawer" id="drawer-workers">
-              <div class="drawer-inner">
-                <div class="drawer-body">
-                  <p class="drawer-text">
-                    Local Next.js + Drizzle SQLite CRM tracking outreach touches and site audits, paired with Cloudflare Workers AI (Llama 3.3 70B) publishing grounded Q&amp;A assistants that refuse out-of-scope guesses cleanly.
-                  </p>
-                  <div class="drawer-foot">
-                    <span>Next.js / TypeScript / Cloudflare Workers + KV</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="entry" data-cat="growth">
-            <button type="button" class="entry-trigger" aria-expanded="false" aria-controls="drawer-news">
-              <span class="entry-title-wrap">
-                <span class="entry-title">Telegram News &amp; Model Feed Pipeline</span>
-                <span class="entry-summary">Sub-second duplicate story merging, scoring, and LLM catalog alerts</span>
-              </span>
-              <span class="entry-meta">Telethon / Gemini API</span>
-              <span class="entry-chevron" aria-hidden="true">+</span>
-            </button>
-            <div class="drawer" id="drawer-news">
-              <div class="drawer-inner">
-                <div class="drawer-body">
-                  <p class="drawer-text">
-                    Watches source Telegram channels alongside public LLM provider catalogs (OpenRouter, ZenMux), merges duplicate announcements across sources, translates via Gemini API, and delivers filtered digests to one stream.
-                  </p>
-                  <div class="drawer-foot">
-                    <span>Python / Telethon / YAML / Gemini API</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="entry" data-cat="growth">
-            <button type="button" class="entry-trigger" aria-expanded="false" aria-controls="drawer-affiliate">
-              <span class="entry-title-wrap">
-                <span class="entry-title">Affiliate Sheet Sync</span>
-                <span class="entry-summary">Automated UTM signup verification and partner payout tracking</span>
-              </span>
-              <span class="entry-meta">Make / Google Sheets</span>
-              <span class="entry-chevron" aria-hidden="true">+</span>
-            </button>
-            <div class="drawer" id="drawer-affiliate">
-              <div class="drawer-inner">
-                <div class="drawer-body">
-                  <p class="drawer-text">
-                    Reconciles micro-KOL promo briefs, UTM attribution links, referral signups, and recurring creator payouts straight into Google Sheets via Make and Python weekly rollups.
-                  </p>
-                  <div class="drawer-foot">
-                    <span>Growth &amp; Partner Operations</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
+        <p>
+          Most days I bounce between Intercom/Zendesk queues, server logs, Etherscan traces, Python/n8n scripts, and LLM workflows. Good support and good tooling feel like the same craft: reproduce cleanly, verify edge cases, and leave clear notes behind.
+        </p>
       </section>
 
-      <section id="experience">
-        <div class="section-head">
-          <h2>Experience</h2>
-        </div>
-
-        <div class="exp-list">
-          <div class="exp-item">
-            <div class="exp-dates">2023 — Present</div>
+      <section class="section-block" data-animate style="--stagger:5">
+        <h2>Background</h2>
+        <div class="timeline">
+          <div class="tl-row">
+            <span class="tl-year">2023 - Now</span>
             <div>
-              <h3 class="exp-role">Technical Support Specialist</h3>
-              <div class="exp-org">B2B SaaS &amp; Crypto Support Projects, Remote</div>
-              <ul class="exp-bullets">
-                <li>Handled L1 and L2 queues across Intercom, Zendesk, and Discord during European hours.</li>
-                <li>Checked server logs, DevTools network requests, and EVM tx hashes on Etherscan and Arbiscan for stalled transfers and webhooks.</li>
-                <li>Wrote concise developer bug reports with raw payloads, hashes, and browser steps; kept internal runbooks and help docs updated.</li>
-                <li>Built n8n and Python watchers surfacing callback failures in Slack ahead of user tickets.</li>
-              </ul>
+              <div class="tl-role">Technical Support Specialist</div>
+              <div class="tl-sub">B2B SaaS and Crypto projects, Remote. L1/L2 queues, webhook/tx debugging, bug reports, n8n monitors.</div>
             </div>
           </div>
-
-          <div class="exp-item">
-            <div class="exp-dates">2021 — 2023</div>
+          <div class="tl-row">
+            <span class="tl-year">2021 - 2023</span>
             <div>
-              <h3 class="exp-role">Junior Support &amp; Marketing Operations</h3>
-              <div class="exp-org">Digital Product &amp; Growth Operations, Remote</div>
-              <ul class="exp-bullets">
-                <li>Replied to chat and email tickets for billing and desktop accounts, running SQL checks before QA handoff.</li>
-                <li>Ran daily X, Telegram, Discord, and Farcaster updates and kept SaaS product directory pages current.</li>
-                <li>Managed micro-KOL and affiliate briefs, UTM link verification, SEO comparison guides (Ahrefs, Search Console), and Sheets payouts.</li>
-              </ul>
+              <div class="tl-role">Support and Growth Operations</div>
+              <div class="tl-sub">Digital products, Remote. Billing tickets with SQL checks, social ops, KOL briefs, UTM and SEO work.</div>
             </div>
           </div>
-
-          <div class="exp-item">
-            <div class="exp-dates">2021</div>
+          <div class="tl-row">
+            <span class="tl-year">2021</span>
             <div>
-              <h3 class="exp-role">B.S. in Computer Science</h3>
-              <div class="exp-org">Applied Informatics</div>
+              <div class="tl-role">B.S. in Computer Science</div>
+              <div class="tl-sub">Applied Informatics.</div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="capabilities">
-        <div class="section-head">
-          <h2>Capabilities</h2>
-        </div>
-
-        <div class="stack-table">
-          <div class="stack-k">Support &amp; QA</div>
-          <div class="stack-v">Intercom, Zendesk, Jira, Linear, Discord, SLA triage, help-center documentation</div>
-
-          <div class="stack-k">Debugging &amp; Web3</div>
-          <div class="stack-v">Backend logs, REST APIs, webhooks, JSON, Chrome DevTools, Etherscan, Arbiscan, Basescan</div>
-
-          <div class="stack-k">Code &amp; Automation</div>
-          <div class="stack-v">Python, JavaScript, SQL, n8n, Make, Git, LLM APIs, Linux, Windows</div>
-
-          <div class="stack-k">Growth &amp; SEO</div>
-          <div class="stack-v">X, Telegram, Farcaster, KOL/affiliate attribution, UTM checks, Ahrefs, Search Console, Google Sheets, CRM</div>
-        </div>
+      <section class="section-block" data-animate style="--stagger:6">
+        <h2>Connect</h2>
+        <p>
+          Reach me at <a href="https://t.me/v1b3c0de" target="_blank" rel="noopener">@v1b3c0de</a>, <a href="https://github.com/hlven" target="_blank" rel="noopener">GitHub</a>, <a href="https://x.com/TheHalven" target="_blank" rel="noopener">@TheHalven</a>, or <button type="button" class="link-item" id="copy-email" data-email="s9315055@gmail.com">s9315055@gmail.com</button><span class="copied-msg" id="copied-msg" aria-live="polite">copied</span>.
+        </p>
       </section>
+    </article>
+  </main>
 
-      <footer>
-        <span>Stepan Stelmakh — United Kingdom (GMT / UTC+0)</span>
-        <span>Press <kbd class="kbd">Ctrl K</kbd> to navigate</span>
-      </footer>
-    </main>
-  </div>
+  <footer>
+    <div class="footer-inner">
+      <span>Inspect logs before guessing.</span>
+      <div class="footer-right">
+        <button type="button" class="theme-btn" id="theme-toggle">Theme</button>
+        <span>2026</span>
+      </div>
+    </div>
+  </footer>
 
-  <dialog class="palette" id="cmd-palette" aria-label="Quick navigation command menu">
-    <input type="text" class="palette-input" id="palette-input" placeholder="Type a command or section..." aria-label="Search commands">
-    <ul class="palette-list" id="palette-list" role="listbox"></ul>
+  <dialog class="note-sheet" id="note-sheet" aria-labelledby="sheet-title">
+    <div class="sheet-top">
+      <div class="sheet-title" id="sheet-title"></div>
+      <button type="button" class="sheet-close" id="sheet-close">Esc</button>
+    </div>
+    <p id="sheet-desc"></p>
+    <pre class="sheet-code" id="sheet-code" hidden></pre>
+    <div class="sheet-stack" id="sheet-stack"></div>
   </dialog>
 
   <script>
     (function () {
       const root = document.documentElement;
-      const themeBtn = document.getElementById("toggle-theme");
-      const themeLabel = document.getElementById("theme-label");
+      const btn = document.getElementById("theme-toggle");
 
-      function setTheme(next) {
-        root.setAttribute("data-theme", next);
-        themeLabel.textContent = next === "dark" ? "Dark" : "Paper";
-        try { localStorage.setItem("ss_theme", next); } catch (_) {}
+      function currentTheme() {
+        const attr = root.getAttribute("data-theme");
+        if (attr === "dark" || attr === "light") return attr;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+
+      function applyTheme(t) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("hlven_theme", t); } catch (_) {}
       }
 
       try {
-        const saved = localStorage.getItem("ss_theme");
-        if (saved === "light" || saved === "dark") setTheme(saved);
-      } catch (_) {}
+        const saved = localStorage.getItem("hlven_theme");
+        applyTheme(saved === "light" || saved === "dark" ? saved : currentTheme());
+      } catch (_) {
+        applyTheme("dark");
+      }
 
-      themeBtn.addEventListener("click", () => {
-        const cur = root.getAttribute("data-theme") || "dark";
-        setTheme(cur === "dark" ? "light" : "dark");
+      btn.addEventListener("click", () => {
+        applyTheme(currentTheme() === "dark" ? "light" : "dark");
       });
 
-      // Copy email button
       const copyBtn = document.getElementById("copy-email");
+      const copiedMsg = document.getElementById("copied-msg");
       copyBtn.addEventListener("click", async () => {
-        const addr = copyBtn.dataset.email;
-        try { await navigator.clipboard.writeText(addr); } catch (_) {}
-        copyBtn.textContent = "Copied s9315055@gmail.com";
-        copyBtn.classList.add("copied");
-        setTimeout(() => {
-          copyBtn.textContent = addr;
-          copyBtn.classList.remove("copied");
-        }, 1800);
+        const email = copyBtn.dataset.email;
+        try { await navigator.clipboard.writeText(email); } catch (_) {}
+        copiedMsg.classList.add("show");
+        setTimeout(() => copiedMsg.classList.remove("show"), 1600);
       });
 
-      // Expandable ledger drawers
-      document.querySelectorAll(".entry-trigger").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("aria-controls");
-          const drawer = document.getElementById(id);
-          const expanded = btn.getAttribute("aria-expanded") === "true";
-          btn.setAttribute("aria-expanded", String(!expanded));
-          drawer.classList.toggle("open", !expanded);
-        });
-      });
-
-      // Category filtering
-      const filterBtns = document.querySelectorAll(".filter-btn");
-      const entries = document.querySelectorAll("#project-ledger .entry");
-      filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const cat = btn.dataset.filter;
-          filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-          entries.forEach((el) => {
-            el.hidden = cat !== "all" && el.dataset.cat !== cat;
-          });
-        });
-      });
-
-      // Command palette (Ctrl+K / Cmd+K)
-      const dialog = document.getElementById("cmd-palette");
-      const input = document.getElementById("palette-input");
-      const list = document.getElementById("palette-list");
-      const openBtn = document.getElementById("open-palette");
-
-      const commands = [
-        { label: "Open HexPipes live app", hint: "External", run: () => window.open("https://hlven.github.io/hexpipes/", "_blank", "noopener") },
-        { label: "Open RunLens on GitHub", hint: "External", run: () => window.open("https://github.com/hlven/runlens", "_blank", "noopener") },
-        { label: "Copy email address", hint: "s9315055@gmail.com", run: () => copyBtn.click() },
-        { label: "Jump to Selected work", hint: "#work", run: () => location.hash = "#work" },
-        { label: "Jump to Experience", hint: "#experience", run: () => location.hash = "#experience" },
-        { label: "Jump to Capabilities", hint: "#capabilities", run: () => location.hash = "#capabilities" },
-        { label: "Switch Dark / Paper theme", hint: "Appearance", run: () => themeBtn.click() },
-        { label: "Message on Telegram", hint: "@v1b3c0de", run: () => window.open("https://t.me/v1b3c0de", "_blank", "noopener") },
-      ];
-
-      let activeIdx = 0;
-
-      function renderPalette(q) {
-        const query = (q || "").trim().toLowerCase();
-        const filtered = commands.filter((c) => !query || c.label.toLowerCase().includes(query) || c.hint.toLowerCase().includes(query));
-        activeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
-        list.innerHTML = "";
-        filtered.forEach((cmd, idx) => {
-          const li = document.createElement("li");
-          li.className = "palette-item";
-          const b = document.createElement("button");
-          b.type = "button";
-          b.setAttribute("aria-selected", String(idx === activeIdx));
-          b.innerHTML = `<span>${cmd.label}</span><span class="palette-hint">${cmd.hint}</span>`;
-          b.addEventListener("click", () => { dialog.close(); cmd.run(); });
-          li.appendChild(b);
-          list.appendChild(li);
-        });
-        return filtered;
-      }
-
-      function openPalette() {
-        input.value = "";
-        activeIdx = 0;
-        renderPalette("");
-        dialog.showModal();
-        input.focus();
-      }
-
-      openBtn.addEventListener("click", openPalette);
-
-      dialog.addEventListener("click", (e) => {
-        if (e.target === dialog) dialog.close();
-      });
-
-      document.addEventListener("keydown", (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-          e.preventDefault();
-          dialog.open ? dialog.close() : openPalette();
+      const notes = {
+        webhook: {
+          title: "Webhook Alert and Support Reply Helper",
+          desc: "Two small production tools built to quiet support queues: an n8n and Python watcher catching failed API callbacks with raw payloads in Slack, plus a Python LLM helper pulling exact answers from help-center articles and leaving uncertain cases for humans.",
+          code: "[alert] webhook_timeout status=504 provider=gateway_eu tx=0x94c..a1f -> #ops-alerts",
+          stack: "Python, n8n, REST APIs, LLM API, Slack"
+        },
+        ebay: {
+          title: "eBay UK Hardware Scanner",
+          desc: "Runs unattended every 20 seconds against eBay Browse API, parses CPU/GPU/RAM hardware specs, scores fair prices against historical SQLite data (437 listings tracked), flags risky sellers, and feeds paginated alerts into Telegram.",
+          code: "poll_interval: 20s | listings_tracked: 437 | alerts -> telegram",
+          stack: "Python, aiogram, aiohttp, SQLite, eBay Browse API"
+        },
+        scrapers: {
+          title: "Multi-Board Data Extractors",
+          desc: "Four scrapers sharing one core engine covering remote job boards, 11 ATS platforms, ad libraries, and product search with host rate pacing, deduplication, salary normalization, and per-run cost metrics.",
+          code: "python -m unittest discover -> 71 tests OK",
+          stack: "Python, JSON/CSV, rate pacing, unit tests"
+        },
+        workers: {
+          title: "Outreach CRM and Workers AI Chat",
+          desc: "Local Next.js and Drizzle SQLite CRM tracking outreach stages and site audits, generating one-click Q&A chat demos on Cloudflare Workers AI grounded strictly in extracted page copy.",
+          code: "Workers + KV -> Llama 3.3 70B -> grounded site answers only",
+          stack: "Next.js, TypeScript, SQLite, Cloudflare Workers AI"
+        },
+        news: {
+          title: "Telegram News and Model Pipeline",
+          desc: "Listens to Telegram source channels plus public LLM catalogs (OpenRouter, ZenMux), merges duplicate stories within about a second of delivery, scores relevance, and translates with Gemini API.",
+          code: "sources -> dedup -> Gemini score/translate -> target feed",
+          stack: "Python, Telethon, Gemini API, YAML"
+        },
+        affiliate: {
+          title: "Affiliate Sheet Sync",
+          desc: "Make and Python automation syncing UTM referral signups, promo verification checks, and creator payouts into Google Sheets for weekly reporting.",
+          code: "utm_signup -> validate -> Google Sheets payout rollup",
+          stack: "Make, Python, Google Sheets, UTM tracking"
         }
+      };
+
+      const sheet = document.getElementById("note-sheet");
+      const sheetTitle = document.getElementById("sheet-title");
+      const sheetDesc = document.getElementById("sheet-desc");
+      const sheetCode = document.getElementById("sheet-code");
+      const sheetStack = document.getElementById("sheet-stack");
+      const sheetClose = document.getElementById("sheet-close");
+
+      document.querySelectorAll("[data-note]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const item = notes[el.dataset.note];
+          if (!item) return;
+          sheetTitle.textContent = item.title;
+          sheetDesc.textContent = item.desc;
+          if (item.code) {
+            sheetCode.textContent = item.code;
+            sheetCode.hidden = false;
+          } else {
+            sheetCode.hidden = true;
+          }
+          sheetStack.textContent = item.stack;
+          sheet.showModal();
+        });
       });
 
-      input.addEventListener("input", () => { activeIdx = 0; renderPalette(input.value); });
-      input.addEventListener("keydown", (e) => {
-        const items = renderPalette(input.value);
-        if (!items.length) return;
-        if (e.key === "ArrowDown") {
-          e.preventDefault();
-          activeIdx = (activeIdx + 1) % items.length;
-          renderPalette(input.value);
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          activeIdx = (activeIdx - 1 + items.length) % items.length;
-          renderPalette(input.value);
-        } else if (e.key === "Enter") {
-          e.preventDefault();
-          dialog.close();
-          items[activeIdx].run();
-        }
+      sheetClose.addEventListener("click", () => sheet.close());
+      sheet.addEventListener("click", (e) => {
+        if (e.target === sheet) sheet.close();
       });
     })();
   </script>
