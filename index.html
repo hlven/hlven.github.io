@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stepan Stelmakh — Technical Support, Automation & Growth Operations</title>
+  <style>
+    :root { --bg: #0b0d12; --card: #121620; --line: #212838; --fg: #e8ecf5; --muted: #93a0b8; --acc: #5eead4; --acc2: #60a5fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; background: radial-gradient(1100px 500px at 15% -10%, #162238, transparent), var(--bg); color: var(--fg); }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 72px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 32px; }
+    h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 15px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .links a { color: var(--fg); text-decoration: none; font-size: 13px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+    .links a:hover { border-color: var(--acc); color: var(--acc); }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--acc); margin: 34px 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card h3 a { color: var(--fg); text-decoration: none; }
+    .card h3 a:hover { color: var(--acc); }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 11.5px; padding: 3px 8px; border-radius: 999px; background: #192030; color: #b9c7df; border: 1px solid #263147; }
+    .kpi { font-size: 12px; color: var(--acc2); margin-bottom: 10px; }
+    ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    li { margin-bottom: 8px; }
+    strong { color: var(--fg); }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Stepan Stelmakh</h1>
+      <div class="sub">Technical Support, Automation &amp; Growth Operations · United Kingdom (GMT, Remote)</div>
+    </div>
+    <nav class="links">
+      <a href="https://github.com/hlven">GitHub</a>
+      <a href="https://t.me/v1b3c0de">Telegram</a>
+      <a href="https://x.com/TheHalven">X / Twitter</a>
+      <a href="mailto:s9315055@gmail.com">s9315055@gmail.com</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Public Open Source &amp; Web Tools</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <h3><a href="https://hlven.github.io/hexpipes/">HexPipes ↗</a></h3>
+          <div class="kpi">Live Web App · Zero-dependency MCP server · <a href="https://github.com/hlven/hexpipes" style="color:inherit">Repo</a></div>
+          <p>Browser-native deterministic dataflow studio and MCP/compiler tool inspired by Yahoo! Pipes for wiring JSON, HTTP feeds, and transforms visually.</p>
+        </div>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Dataflow</span><span class="tag">MCP Server</span><span class="tag">Web UI</span></div>
+      </article>
+      <article class="card">
+        <div>
+          <h3><a href="https://github.com/hlven/runlens">RunLens ↗</a></h3>
+          <div class="kpi">Open Source CLI · Local AI Session Diagnostics</div>
+          <p>Analyze AI coding agent session logs, diagnose token/tool limits, and compare execution runs locally from structured transcripts.</p>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Log Analysis</span><span class="tag">LLM Tooling</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Production Automation &amp; Support Systems Built</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <h3>Webhook Alert Script &amp; Support Helper</h3>
+          <div class="kpi">Live L1/L2 Support Ops</div>
+          <p>n8n + Python monitor catching stalled API callbacks with raw JSON alerts in Slack, paired with an LLM help-center draft assistant that routes edge cases to humans.</p>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">n8n</span><span class="tag">REST APIs</span><span class="tag">LLM API</span></div>
+      </article>
+      <article class="card">
+        <div>
+          <h3>eBay UK Deal Scanner Bot</h3>
+          <div class="kpi">437+ Listings Tracked · 20s Poll Loop</div>
+          <p>Automated Telegram scanner parsing hardware specs, computing market comps, flagging seller risk signals, and pushing filtered deals into paginated feeds.</p>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">aiogram</span><span class="tag">SQLite</span><span class="tag">aiohttp</span></div>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Multi-Board Data Scrapers (4 Actors)</h3>
+          <div class="kpi">71 Passing Tests · Per-Run Cost Telemetry</div>
+          <p>Unified Python extraction engine across remote job boards, 11 ATS platforms, ad transparency libraries, and product catalogs with dedup and salary normalization.</p>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">JSON/CSV</span><span class="tag">Tests (71)</span></div>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Lead CRM &amp; Workers AI Assistant</h3>
+          <div class="kpi">Next.js + Cloudflare Workers AI</div>
+          <p>Local outreach pipeline CRM backed by SQLite (Drizzle) that generates per-business chat assistants grounded strictly in extracted site copy.</p>
+        </div>
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">SQLite</span><span class="tag">Cloudflare AI</span></div>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Telegram News &amp; Model Watcher</h3>
+          <div class="kpi">Sub-second Channel Dedup + Gemini Translation</div>
+          <p>Telethon pipeline tracking source channels and public LLM catalogs (OpenRouter, ZenMux), merging duplicate stories and scoring relevance automatically.</p>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Telethon</span><span class="tag">Gemini API</span></div>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Affiliate Sheet Sync &amp; Video Pipeline</h3>
+          <div class="kpi">Growth Ops &amp; Media Analysis</div>
+          <p>Make + Python sync reconciling UTM partner payouts into Google Sheets, plus batch Whisper/LLM creator research workflows.</p>
+        </div>
+        <div class="tags"><span class="tag">Make</span><span class="tag">Google Sheets</span><span class="tag">Whisper</span><span class="tag">UTM</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Experience Summary</h2>
+    <ul>
+      <li><strong>Technical Support Specialist (2023 - Present):</strong> L1/L2 queues in Intercom, Zendesk, Discord; server log, DevTools network, and EVM tx hash debugging (Etherscan, Arbiscan, Basescan); actionable bug reports; n8n + Python webhook monitors.</li>
+      <li><strong>Junior Support &amp; Growth Ops (2021 - 2023):</strong> Billing/desktop tickets with SQL checks; daily X, Telegram, Discord, Farcaster ops; directory listings; micro-KOL &amp; affiliate brief/UTM/payout tracking; SEO/GEO comparison content and Make rollups.</li>
+      <li><strong>Education:</strong> B.S. in Computer Science, Applied Informatics (2021).</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Based in United Kingdom (GMT / UTC+0) · Full Remote</span>
+    <span><a href="https://github.com/hlven" style="color:var(--acc)">github.com/hlven</a></span>
+  </footer>
+</div>
+</body>
+</html>
